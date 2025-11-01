@@ -1,0 +1,34 @@
+<app-home></app-home>
+<h3 class="mt-5 mb-3 ">Reservation List</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Guest</th>
+            <th>Email</th>
+            <th>Room No</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Actions</th>
+            
+        </tr>
+    </thead>
+        <tbody *ngIf="reservations.length; else noReservation">
+    <tr *ngFor="let reservation of reservations">
+        <td>{{reservation.guestName}}</td>
+        <td>{{reservation.guestEmail}}</td>
+        <td>{{reservation.roomNo}}</td>
+        <td>{{reservation.checkInDate}}</td>
+        <td>{{reservation.checkOutDate}}</td>
+        <th>
+        <button class="btn btn-sm btn-danger mx-1" (click)="deleteReservation(reservation.id)">Delete</button>
+        <button class="btn btn-sm btn-secondary mx-1" [routerLink]="['/edit',reservation.id]">Edit</button>
+        </th>
+        
+    </tr>
+    </tbody>
+</table>
+<h2>Reservation List</h2>
+
+<ng-template #noReservation>
+    <p>No Reservation Available</p>
+</ng-template>
